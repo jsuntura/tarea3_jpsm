@@ -9,47 +9,17 @@ class BasicoPage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // ===== Encabezado verde con logo =====
-            Container(
+            // ===== Imagen de encabezado =====
+            Image.network(
+              'https://img.magnific.com/vector-gratis/diseno-fondo-concepto-tecnologico-codigo-binario-virtual-futurista_1017-63454.jpg?semt=ais_hybrid&w=740&q=80',
               width: double.infinity,
               height: 250,
-              color: const Color(0xFF00C6A7),
-              child: Center(
-                child: SizedBox(
-                  width: 100,
-                  height: 105,
-                  child: Stack(
-                    alignment: Alignment.topCenter,
-                    children: [
-                      Positioned(
-                        bottom: 0,
-                        child: Container(
-                          width: 90,
-                          height: 26,
-                          decoration: const BoxDecoration(
-                            color: Color(0x40000000),
-                            borderRadius: BorderRadius.all(
-                              Radius.elliptical(90, 26),
-                            ),
-                          ),
-                        ),
-                      ),
-                      // Círculo blanco con logo
-                      Container(
-                        width: 90,
-                        height: 90,
-                        padding: const EdgeInsets.all(16),
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Image.network(
-                          'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/flutter.png',
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                    ],
-                  ),
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(
+                height: 250,
+                color: const Color(0xFF0A1A4A),
+                child: const Center(
+                  child: Icon(Icons.broken_image, color: Colors.white, size: 50),
                 ),
               ),
             ),
@@ -64,23 +34,28 @@ class BasicoPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Logo de Flutter',
+                          'Practicando con Flutter',
                           style: TextStyle(
-                            fontSize: 17,
+                            fontSize: 20,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        SizedBox(height: 8),
+                        SizedBox(height: 10),
                         Text(
-                          'Curso corto de aplicaciones moviles',
-                          style: TextStyle(fontSize: 15, color: Colors.grey),
+                          'Me llamo Juan Pablo Suntura Mendoza, estudiante de '
+                          'desarrollo de aplicaciones móviles con flutter, me gusta '
+                          'aprender cosas nuevas cada día y mejorar mis habilidades ',
+                          style: TextStyle(fontSize: 17, color: Colors.grey),
                         ),
                       ],
                     ),
                   ),
-                  const Icon(Icons.developer_mode, color: Colors.red, size: 28),
-                  const SizedBox(width: 4),
-                  const Text('41', style: TextStyle(fontSize: 18)),
+                  const SizedBox(width: 15),
+                  Icon(
+                    Icons.developer_mode,
+                    color: Colors.indigoAccent.shade400,
+                    size: 70,
+                  ),
                 ],
               ),
             ),
@@ -89,9 +64,9 @@ class BasicoPage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                _boton(Icons.phone_callback, 'Telefono'),
-                _boton(Icons.directions, 'Ruta'),
-                _boton(Icons.system_update_tv_rounded, 'Compartir'),
+                _boton(Icons.phone_callback, 'Llamada'),
+                _boton(Icons.directions, 'Dirección'),
+                _boton(Icons.system_update_tv_rounded, 'Actualizar'),
               ],
             ),
 
@@ -106,7 +81,7 @@ class BasicoPage extends StatelessWidget {
                 'in eu veniam consequat proident Lorem ut irure commodo duis '
                 'exercitation occaecat.',
                 textAlign: TextAlign.justify,
-                style: TextStyle(fontSize: 13),
+                style: TextStyle(fontSize: 15),
               ),
             ),
           ],
@@ -119,9 +94,9 @@ class BasicoPage extends StatelessWidget {
   Widget _boton(IconData icono, String texto) {
     return Column(
       children: [
-        Icon(icono, color: Colors.blue, size: 30),
+        Icon(icono, color: Colors.blue, size: 34),
         const SizedBox(height: 6),
-        Text(texto, style: const TextStyle(color: Colors.blue, fontSize: 13)),
+        Text(texto, style: const TextStyle(color: Colors.blue, fontSize: 15)),
       ],
     );
   }
